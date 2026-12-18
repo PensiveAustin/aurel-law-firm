@@ -15,15 +15,16 @@ $('#login').onsubmit = async e => {
   e.preventDefault(); $('#lerr').textContent = '';
   const f = new FormData(e.target);
   const {error} = await sb.auth.signInWithPassword({email: f.get('email'), password: f.get('password')});
-  if (error) $('#lerr').textContent = 'Email or password is incorrect.'; else load();
+  if (error) $('#lerr').textContent = error.message; else load();
 };
 $('#out').onclick = async () => { await sb.auth.signOut(); location.reload(); };
 
 async function load() {
-  const {data: me} = await sb.from('admins').select('user_id');
-  if (!me || !me.length) { await sb.auth.signOut(); $('#login').hidden = false; $('#lerr').textContent = 'This account is not an administrator.'; return; }
+  const {data: me, error: ae} = await sb.from('admins').select('user_id');
+  if (ae) { await sb.auth.signOut(); $('#login').hidden = false; $('#lerr').textContent = 'Could not check admin access: ' + ae.message + ' (run supabase/schema.sql).'; return; }
+  if (!me || !me.length) { await sb.auth.signOut(); $('#login').hidden = false; $('#lerr').textContent = 'Signed in, but this account is not in the admins table yet.'; return; }
   const {data, error} = await sb.from('inquiries').select('*').order('created_at', {ascending: false});
-  if (error) { alert('Could not load inquiries. Check your Supabase setup.'); return; }
+  if (error) { $('#login').hidden = false; $('#lerr').textContent = 'Could not load inquiries: ' + error.message; return; }
   rows = data; $('#login').hidden = true; $('#app').hidden = false;
   const areas = [...new Set(rows.map(r => r.area))];
   $('#fa').replaceChildren(new Option('All practice areas', ''), ...areas.map(a => new Option(a, a)));
