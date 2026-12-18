@@ -256,3 +256,25 @@ label .hint{font-weight:400}
 .hero .wrap{padding-bottom:48px}
 }
 .hero .wrap{width:100%}
+
+
+/* demo / privacy notice */
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px;cursor:pointer}
+.linkbtn:hover{color:var(--gold)}
+.demo-warn{margin:0;padding:12px 14px;background:#f4efe2;border-left:3px solid var(--gold);font-size:.88rem;max-width:none}
+.demo-warn .linkbtn{color:var(--navy);font-weight:500}
+#notice{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;padding:14px max(24px,calc((100vw - 1180px)/2)) calc(14px + env(safe-area-inset-bottom,0px));background:var(--navy);color:#fff;border-top:2px solid var(--gold);box-shadow:0 -10px 30px rgba(16,28,44,.3);font-size:.92rem}
+#notice[hidden]{display:none}
+#notice p{margin:0;max-width:70ch}#notice b{color:var(--gold);font-weight:500}
+.nb-acts{display:flex;align-items:center;gap:18px}
+.nb-more{background:none;border:0;color:#fff;font:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px;cursor:pointer;min-height:44px}
+.nb-ok{min-height:44px;padding:10px 22px;background:var(--gold);color:var(--navy);border:1px solid var(--gold);font:500 .92rem var(--sans);cursor:pointer}.nb-ok:hover{background:#c9ae78}
+body.has-notice #fab,body.has-notice #up{bottom:calc(20px + var(--nbh,0px) + env(safe-area-inset-bottom,0px))}
+dialog#privacy{border:0;border-top:3px solid var(--gold);padding:36px;width:min(560px,92vw);max-height:90svh;overflow:auto;background:var(--ivory);color:var(--char)}
+dialog#privacy::backdrop{background:rgba(16,28,44,.7)}
+dialog#privacy h3{font-size:1.9rem;margin-bottom:2px}
+dialog#privacy h4{font:500 1rem var(--sans);color:var(--navy);margin:20px 0 4px}
+dialog#privacy p{max-width:none}
+dialog#privacy .acts{margin-top:20px}
+@media(prefers-reduced-motion:no-preference){dialog#privacy[open]{animation:open .3s ease}}
+@media(max-width:600px){#notice{padding-left:16px;padding-right:16px}}

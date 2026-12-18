@@ -293,3 +293,18 @@ if (qbox) {
   stage.addEventListener('pointercancel', () => { sx = null; });
   show(0);
 }
+
+
+/* demo / privacy notice */
+const pdlg = $('#privacy'), nb = $('#notice');
+document.querySelectorAll('[data-privacy]').forEach(b => b.onclick = () => pdlg.showModal());
+$('#priv-ok').onclick = () => pdlg.close();
+pdlg.addEventListener('click', e => { if (e.target === pdlg) pdlg.close(); });
+let seen = false;
+try { seen = localStorage.getItem('aurel-notice') === '1'; } catch (e) {}
+const nbSize = () => document.body.style.setProperty('--nbh', nb.offsetHeight + 'px');
+if (!seen) { nb.hidden = false; document.body.classList.add('has-notice'); nbSize(); addEventListener('resize', nbSize); }
+$('#notice-ok').onclick = () => {
+  nb.hidden = true; document.body.classList.remove('has-notice');
+  try { localStorage.setItem('aurel-notice', '1'); } catch (e) {}
+};
