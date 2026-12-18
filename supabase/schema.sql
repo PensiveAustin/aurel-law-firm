@@ -44,3 +44,7 @@ create policy "admins delete inquiry images" on storage.objects for delete to au
 
 -- If your table already exists, add the preferred attorney column:
 -- alter table public.inquiries add column if not exists preferred_attorney text check (char_length(preferred_attorney) <= 80);
+
+-- Admin dashboard upgrade (run once): read/unread tracking and live notifications.
+-- alter table public.inquiries add column if not exists is_read boolean not null default false;
+-- alter publication supabase_realtime add table public.inquiries;
