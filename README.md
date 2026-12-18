@@ -7,7 +7,9 @@ A fictional law firm website for San Jose City, Nueva Ecija. All people, numbers
 - Admin dashboard (`admin.html`): sign in, inquiry counts, search and filters, status updates, details view, delete with confirmation
 - Supabase schema with Row Level Security (`supabase/schema.sql`)
 
-## Demo mode
+## Demo mode (current setting)
+The public build ships in demo mode on purpose: `js/config.js` has no keys, so the form collects nothing, which keeps this portfolio piece clear of data privacy obligations. The privacy notice in `index.html` says so. If you connect Supabase, update that notice first.
+
 With no keys in `js/config.js`, the form validates but sends nothing, and the admin page asks you to connect Supabase.
 
 ## Connect Supabase

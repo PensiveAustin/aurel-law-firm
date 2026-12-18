@@ -106,7 +106,7 @@ form.addEventListener('submit', async e => {
     form.reset(); picked = []; showFiles();
     status.className = 'ok';
     status.textContent = live ? 'Inquiry received. We will reply within two business days. Sending it does not create an attorney-client relationship.'
-      : 'Inquiry checked. Demo mode: nothing was sent, saved or uploaded. Add your Supabase keys in js/config.js to store inquiries.';
+      : 'Inquiry checked. This is a demo, so nothing was sent, saved or uploaded.';
   } catch {
     status.className = 'bad';
     status.textContent = 'Something went wrong. Try again in a moment.';
