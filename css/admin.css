@@ -56,3 +56,5 @@ dialog{border:0;padding:0;color:var(--char)}dialog::backdrop{background:rgba(16,
   .acts{width:100%}.acts button{flex:1;min-height:42px}.filters select,.chk{flex:1 1 45%}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.rohint{margin:0;padding:10px 24px;background:#f3efe4;border-bottom:1px solid var(--line);font-size:.9rem;text-align:center}.rohint[hidden]{display:none}

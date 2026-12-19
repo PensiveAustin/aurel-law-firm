@@ -2,7 +2,7 @@
 const cfg = window.SUPABASE || {}, $ = s => document.querySelector(s);
 const STATUS = ['Pending', 'In Review', 'Contacted', 'Closed'];
 const el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; };
-let sb, rows = [], card = '', first = true, local = new Set(JSON.parse(localStorage.getItem('aurelRead') || '[]')), dbRead = true;
+let sb, rows = [], card = '', first = true, local = new Set(JSON.parse(localStorage.getItem('aurelRead') || '[]')), dbRead = true, readOnly = false;
 const isRead = r => dbRead ? r.is_read === true : local.has(r.id);
 const unread = () => rows.filter(r => !isRead(r));
 const ago = d => { const m = Math.round((Date.now() - new Date(d)) / 6e4); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' hr ago' : new Date(d).toLocaleDateString('en-PH', {month: 'short', day: 'numeric'}); };
@@ -29,9 +29,13 @@ $('#out').onclick = async () => { await sb.auth.signOut(); location.reload(); };
 async function load() {
   const {data: me, error: ae} = await sb.from('admins').select('user_id');
   if (ae) return deny('Could not check admin access: ' + ae.message + ' (run supabase/schema.sql).');
-  if (!me || !me.length) return deny('Signed in, but this account is not in the admins table yet.');
+  if (!me || !me.length) {
+    const {data: vw} = await sb.from('viewers').select('user_id');
+    if (!vw || !vw.length) return deny('Signed in, but this account is not in the admins table yet.');
+    readOnly = true; dbRead = false; $('#ro').hidden = false;
+  }
   $('#login').hidden = true; $('#app').hidden = false;
-  if (first) { skeleton(); await fetchRows(true); first = false; sb.channel('inq').on('postgres_changes', {event: '*', schema: 'public', table: 'inquiries'}, () => fetchRows()).subscribe(); setInterval(fetchRows, 30000); }
+  if (first) { skeleton(); await fetchRows(true); first = false; if (!readOnly) sb.channel('inq').on('postgres_changes', {event: '*', schema: 'public', table: 'inquiries'}, () => fetchRows()).subscribe(); if (!readOnly) setInterval(fetchRows, 30000); }
 }
 async function deny(m) { await sb.auth.signOut(); $('#app').hidden = true; $('#login').hidden = false; $('#lerr').textContent = m; }
 function skeleton() { $('#rows').replaceChildren(...[1, 2, 3, 4].map(() => el('tr', {className: 'skel'}, el('td', {colSpan: 5})))); }
@@ -39,7 +43,7 @@ function skeleton() { $('#rows').replaceChildren(...[1, 2, 3, 4].map(() => el('t
 async function fetchRows(initial) {
   const {data, error} = await sb.from('inquiries').select('*').order('created_at', {ascending: false});
   if (error) { if (initial) return deny('Could not load inquiries: ' + error.message); return; }
-  dbRead = !data.length || 'is_read' in data[0];
+  if (!readOnly) dbRead = !data.length || 'is_read' in data[0];
   const known = new Set(rows.map(r => r.id)), fresh = initial ? [] : data.filter(r => !known.has(r.id));
   rows = data; build();
   if (fresh.length) { toast('New inquiry from ' + fresh[0].name + (fresh.length > 1 ? ' and ' + (fresh.length - 1) + ' more' : '')); $('#bell').classList.remove('ring'); void $('#bell').offsetWidth; $('#bell').classList.add('ring'); }
@@ -94,6 +98,7 @@ async function mark(r, v, quiet) {
   if (!quiet) build();
 }
 async function setStatus(r, status) {
+  if (readOnly) { r.status = status; render(); return toast('Demo only: this change is not saved.'); }
   const {error} = await sb.from('inquiries').update({status}).eq('id', r.id);
   if (error) { toast('Could not update the status.', true); render(); } else { r.status = status; render(); toast('Status set to ' + status + '.'); }
 }
@@ -102,6 +107,7 @@ function del(r) {
   d.replaceChildren(el('h2', {textContent: 'Delete inquiry?'}), el('p', {textContent: 'The inquiry from ' + r.name + ' and its attachments will be removed. This cannot be undone.'}),
     el('div', {className: 'row'}, el('button', {className: 'btn bad', textContent: 'Delete', onclick: async () => {
       d.close();
+      if (readOnly) { rows = rows.filter(x => x.id !== r.id); $('#det').close(); build(); return toast('Demo only: nothing was actually deleted.'); }
       if (r.attachments && r.attachments.length) await sb.storage.from('inquiry-files').remove(r.attachments);
       const {error} = await sb.from('inquiries').delete().eq('id', r.id);
       if (error) toast('Could not delete the inquiry.', true); else { rows = rows.filter(x => x.id !== r.id); $('#det').close(); build(); toast('Inquiry deleted.'); }

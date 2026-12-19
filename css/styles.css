@@ -278,3 +278,11 @@ dialog#privacy p{max-width:none}
 dialog#privacy .acts{margin-top:20px}
 @media(prefers-reduced-motion:no-preference){dialog#privacy[open]{animation:open .3s ease}}
 @media(max-width:600px){#notice{padding-left:16px;padding-right:16px}}
+
+/* hero refinement (hero only) */
+.hero h1{font-size:clamp(2.6rem,6.2vw,5.4rem);line-height:1.02;letter-spacing:-.02em;max-width:14ch;text-shadow:none}
+.hero p{max-width:46ch;font-size:1.15rem;color:#e4e0d4}
+.hero .acts{margin-top:32px}
+.hero .hero-call{margin:22px 0 0;font-size:.95rem;color:#cfd3da}.hero-call a{color:#fff;font-weight:500;text-decoration-color:var(--gold);text-underline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.hero .hero-call{animation-delay:.45s}}
+@media(min-width:901px){.hero::before{background:linear-gradient(90deg,rgba(16,28,44,.9) 0%,rgba(16,28,44,.7) 34%,rgba(16,28,44,.18) 62%,rgba(16,28,44,0) 80%),linear-gradient(180deg,rgba(16,28,44,.55) 0,rgba(16,28,44,0) 140px,rgba(16,28,44,0) 70%,rgba(16,28,44,.55) 100%)}}
