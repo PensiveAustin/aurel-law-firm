@@ -4,7 +4,7 @@ A fictional law firm website for San Jose City, Nueva Ecija. All people, numbers
 
 ## What is included
 - Public site: hero, about with milestones, practice areas, attorney profiles, a fading testimonials carousel, searchable insights, FAQ, consultation form with Philippine phone validation and optional image attachments, a fixed inquiry button, 404 page
-- Admin dashboard (`admin.html`): sign in, inquiry counts, search and filters, status updates, details view, delete with confirmation
+- Admin dashboard (`admin.html`): sign in, inquiry counts, search and filters, view-only list with details (no editing, no deleting)
 - Supabase schema with Row Level Security (`supabase/schema.sql`)
 
 ## Demo admin for visitors

@@ -5,7 +5,7 @@
 <body class="adm">
 <section id="setup" class="gate" hidden><h1>Connect Supabase first</h1><p>Add your project URL and anon key in <code>js/config.js</code>, run <code>supabase/schema.sql</code>, then reload.</p><a href="./">Back to the website</a></section>
 <form id="login" class="gate" hidden><span class="try">Try being an admin</span><h1>Admin sign in</h1>
-  <p class="hint">Demo dashboard: look around and try the buttons. It is view only, so nothing you do is saved.</p>
+  <p class="hint">Demo dashboard: look around and open the inquiries. It is view only, so nothing can be changed or deleted.</p>
   <div class="demo"><b>Try this login</b><span>Email: <code>admin@gmail.com</code></span><span>Password: <code>adminpass</code></span><button type="button" id="fill" class="ghost">Fill it in for me</button></div>
   <label>Email<input type="email" name="email" autocomplete="username" required></label>
   <label>Password<span class="pw"><input type="password" name="password" autocomplete="current-password" required><button type="button" id="eye" class="ghost" aria-label="Show password">Show</button></span></label>
@@ -13,22 +13,21 @@
 <div id="app" hidden>
   <header class="top"><div class="brand">Aurel &amp; Associates <small>Admin</small></div>
     <div class="tools"><a href="./" class="ghost">View website</a>
-      <div class="bellwrap"><button id="bell" class="ghost bell" aria-label="Notifications" aria-expanded="false">🔔<span id="bn" class="badge" hidden>0</span></button>
-        <div id="pop" class="pop" hidden><div class="pophd"><b>New inquiries</b><button id="markall" class="link">Mark all read</button></div><ul id="plist"></ul></div></div>
+      <div class="bellwrap"><button id="bell" class="ghost bell" aria-label="Notifications" aria-expanded="false">🔔</button>
+        <div id="pop" class="pop" hidden><div class="pophd"><b>Latest inquiries</b></div><ul id="plist"></ul></div></div>
       <button id="out" class="ghost">Sign out</button></div></header>
-  <p id="ro" class="rohint" hidden><b>Demo view.</b> Anything you change here is not saved, and it resets when you reload.</p>
+  <p id="ro" class="rohint"><b>View only.</b> This is a demo dashboard. Inquiries can be viewed but not changed or deleted.</p>
   <main class="main">
     <div class="head"><div><h1>Consultation inquiries</h1><p id="sub" class="note"></p></div><button id="refresh" class="ghost">Refresh</button></div>
     <div id="stats" class="cards"></div>
     <div class="filters"><input id="q" type="search" placeholder="Search name, email, subject or ID" aria-label="Search">
       <select id="fa" aria-label="Practice area"><option value="">All practice areas</option></select>
       <select id="fs" aria-label="Status"><option value="">All statuses</option></select>
-      <select id="so" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option></select>
-      <label class="chk"><input type="checkbox" id="uo"> Unread only</label></div>
+      <select id="so" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option></select></div>
     <div class="tw"><table><thead><tr><th>Client</th><th>Practice area</th><th>Submitted</th><th>Status</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
   </main>
 </div>
-<dialog id="det"></dialog><dialog id="cf"></dialog><div id="toasts" aria-live="polite"></div>
+<dialog id="det"></dialog><div id="toasts" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="js/config.js"></script><script src="js/admin.js"></script>
 </body></html>

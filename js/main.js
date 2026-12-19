@@ -65,7 +65,6 @@ const rules = {
   subject: v => v.trim().length >= 3 || 'Enter a short subject.',
   concern: v => v.trim().length >= 20 || 'Describe your concern in at least 20 characters.'
 };
-const cfg = window.SUPABASE || {}, live = !!(cfg.url && cfg.anonKey);
 const form = $('#form'), status = $('#status'), send = $('#send');
 function check(el) {
   const rule = rules[el.name]; if (!rule) return true;
@@ -88,25 +87,11 @@ form.addEventListener('submit', async e => {
   send.disabled = true; send.textContent = 'Sending…';
   const d = Object.fromEntries(new FormData(form));
   try {
-    if (live) {
-      const id = crypto.randomUUID(), paths = [];
-      for (const f of picked) {
-        const path = id + '/' + crypto.randomUUID() + '.' + TYPES[f.type];
-        const up = await fetch(cfg.url + '/storage/v1/object/inquiry-files/' + path, {method: 'POST', headers: {apikey: cfg.anonKey, Authorization: 'Bearer ' + cfg.anonKey, 'Content-Type': f.type}, body: f});
-        if (!up.ok) throw new Error('upload ' + up.status);
-        paths.push(path);
-      }
-      const r = await fetch(cfg.url + '/rest/v1/inquiries', {
-        method: 'POST',
-        headers: {apikey: cfg.anonKey, Authorization: 'Bearer ' + cfg.anonKey, 'Content-Type': 'application/json', Prefer: 'return=minimal'},
-        body: JSON.stringify({id, attachments: paths, name: d.name, email: d.email, phone: d.phone, area: d.area, subject: d.subject, concern: d.concern, preferred_date: d.date || null, contact_method: d.via, ...(d.attorney ? {preferred_attorney: d.attorney} : {})})
-      });
-      if (!r.ok) throw new Error(r.status);
-    } else await new Promise(r => setTimeout(r, 900));
+    /* Demo: the form is checked but never sent, saved or uploaded. */
+    await new Promise(r => setTimeout(r, 900));
     form.reset(); picked = []; showFiles();
     status.className = 'ok';
-    status.textContent = live ? 'Inquiry received. We will reply within two business days. Sending it does not create an attorney-client relationship.'
-      : 'Inquiry checked. This is a demo, so nothing was sent, saved or uploaded.';
+    status.textContent = 'Inquiry checked. This is a demo, so nothing was sent, saved or uploaded.';
   } catch {
     status.className = 'bad';
     status.textContent = 'Something went wrong. Try again in a moment.';
